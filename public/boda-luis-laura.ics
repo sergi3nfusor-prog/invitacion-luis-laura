@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Luis y Laura//Boda//ES
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:de97105e-d047-4cf7-8be6-202612191900
+DTSTAMP:20261208T000000Z
+DTSTART:20261219T230000Z
+SUMMARY:Boda de Luis Fernández y Laura Aguilera
+LOCATION:4to anillo\, a 100 m de Ventura Mall\, Ex Búfalo Park\,
+  frente al surtidor Biopetrol.
+URL:https://maps.app.goo.gl/NrrqdXHvqaSeA1PV8?g_st=iwb
+END:VEVENT
+END:VCALENDAR

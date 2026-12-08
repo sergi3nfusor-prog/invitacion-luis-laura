@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: invitacion-luis-laura
+    runtime: static
+    buildCommand: node preparar-preview.mjs
+    staticPublishPath: ./public
