@@ -70,10 +70,11 @@ if ("IntersectionObserver" in window) {
 
 const form = byId("rsvp");
 const fields = form.elements;
-const phone = /^[1-9]\d{6,14}$/.test(config.RSVP_WHATSAPP_NUMBER) ? config.RSVP_WHATSAPP_NUMBER : "";
-if (phone) {
-  byId("channel").textContent = "Se abrirá WhatsApp con tu respuesta. Pulsa Enviar allí para compartirla.";
-  form.querySelector("button").textContent = "Continuar en WhatsApp";
+const contactos = config.RSVP_CONTACTOS.filter(contacto => /^[1-9]\d{6,14}$/.test(contacto.numero));
+const chats = byId("chats");
+if (contactos.length) {
+  byId("channel").textContent = "Completa tus datos una vez y comparte tu respuesta con los novios por WhatsApp.";
+  form.querySelector("button").textContent = "Preparar mi confirmación";
 }
 function syncGuests() {
   const enabled = config.PERMITIR_ACOMPANANTES && fields.asiste.value !== "No";
@@ -87,6 +88,8 @@ form.addEventListener("input", () => {
   fields.acompanantes.setCustomValidity("");
   byId("status").textContent = "";
   byId("manual").hidden = true;
+  chats.hidden = true;
+  chats.replaceChildren();
 });
 
 function prepareResponse() {
@@ -107,9 +110,20 @@ form.addEventListener("submit", async event => {
   if (response.asiste && config.PERMITIR_ACOMPANANTES) lines.push("Acompañantes: " + response.acompanantes + ".");
   if (response.mensaje) lines.push(response.mensaje);
   const message = lines.join("\n");
-  if (phone) {
-    window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer");
-    byId("status").textContent = "Para entregar tu respuesta, envía el mensaje desde WhatsApp.";
+  if (contactos.length) {
+    chats.replaceChildren();
+    for (const contacto of contactos) {
+      const link = document.createElement("a");
+      link.className = "btn";
+      link.textContent = "Enviar a " + contacto.nombre;
+      link.href = "https://wa.me/" + contacto.numero + "?text=" + encodeURIComponent(message);
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      chats.append(link);
+    }
+    byId("status").textContent = "Abre cada chat y pulsa Enviar en WhatsApp. Después del primero, vuelve aquí para enviar el mismo mensaje al otro.";
+    chats.hidden = false;
+    chats.firstElementChild.focus();
     return;
   }
   try {
