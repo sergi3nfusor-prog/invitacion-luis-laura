@@ -37,3 +37,21 @@ footer .frame{padding:75px 25px 85px;gap:15px}
 @media(max-width:350px){.photos{grid-template-columns:1fr;max-width:210px}.parents{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:no-preference){.visible{animation:appear .8s both}.photos figure:nth-child(2).visible{animation-delay:.18s}.cover.shown .couple,.cover.shown .dateline{animation:appear .85s both}.cover.shown .dateline{animation-delay:.22s}.cover .frame:before,footer .frame:before{animation:sway 8s ease-in-out infinite alternate;transform-origin:top left}@keyframes sway{to{transform:rotate(2deg)}}.cover-inner:before,.cover-inner:after{content:"";position:absolute;pointer-events:none;background:#d2aea766;border-radius:80% 0;width:7px;height:11px;left:13%;top:44%;animation:drift 9s infinite alternate}.cover-inner:after{left:auto;right:14%;top:60%;animation-delay:-4s}@keyframes drift{to{transform:translate(4px,14px) rotate(42deg)}}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition:none!important}}
+
+.album { background: #fbf7f1; }
+.momento { padding: clamp(44px, 6vw, 80px) max(18px, 6vw); }
+.momento:nth-child(even) { background: #f3e7e1; }
+.momento h2 { font-size: clamp(38px, 5vw, 62px); }
+.momento h2::after { content: ""; display: block; width: 54px; height: 1px; margin: 18px auto 30px; background: var(--gold); }
+.mosaico { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: clamp(12px, 2vw, 22px); max-width: 700px; margin: auto; }
+.mosaico img { display: block; width: 100%; height: auto; padding: clamp(5px, .8vw, 10px); background: white; border: 1px solid var(--line); box-shadow: 0 6px 15px #60444814; }
+.encuentro .mosaico { grid-template-columns: 2fr 3fr; }
+.amor .mosaico { grid-template-columns: 1fr 1.35fr 1fr; max-width: 860px; }
+.union .mosaico { max-width: 600px; }
+.union img:first-child { grid-column: 1 / -1; width: min(100%, 370px); justify-self: center; }
+@media(max-width: 600px) {
+  .amor .mosaico { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .amor img:nth-child(2) { grid-column: 1 / -1; grid-row: 1; width: 74%; justify-self: center; }
+  .encuentro .mosaico { grid-template-columns: 1fr; max-width: 400px; }
+  .encuentro img:first-child { width: 75%; justify-self: center; }
+}
