@@ -65,3 +65,17 @@ footer .frame{padding:75px 25px 85px;gap:15px}
 .venue-address { margin:0 auto 18px; font-size:14px; line-height:1.6; }
 .venue .btn { margin-top:auto; letter-spacing:.08em; text-transform:uppercase; }
 @media(min-width:680px){ .venues { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+.gift h2 { max-width: 580px; font-size: clamp(36px, 5vw, 52px); }
+.gift img {
+  display: block;
+  width: min(100%, 372px);
+  height: auto;
+  margin: 28px auto 0;
+  padding: 12px;
+  background: white;
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 20px #744d5812;
+}
+
+.gift .btn { margin-top: 22px; min-height: 48px; }
